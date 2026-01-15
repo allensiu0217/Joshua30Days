@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>約書亞記 30 天靈修旅程</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f3f4f6;
+        }
+        h1, h2, h3, .serif {
+            font-family: 'Noto Serif TC', serif;
+        }
+        .story-content {
+            line-height: 1.8;
+            text-align: justify;
+            color: #374151; /* gray-700 */
+        }
+        /* Highlight style for key verse */
+        .highlight-verse {
+            background-color: #dcfce7; /* green-100 */
+            color: #166534; /* green-800 */
+            font-weight: 700;
+            padding: 2px 4px;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        /* Hide scrollbar for sidebar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .active-day {
+            background-color: #d1fae5;
+            border-left: 4px solid #059669;
+            color: #065f46;
+            font-weight: bold;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col md:flex-row overflow-hidden text-gray-800">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-white shadow-md p-4 flex justify-between items-center z-20">
+        <h1 class="text-xl font-bold text-green-800">約書亞記靈修</h1>
+        <button id="menuBtn" class="text-gray-600 focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Sidebar (Day List) -->
+    <div id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full md:relative md:translate-x-0 md:w-1/4 lg:w-1/5 bg-white border-r border-gray-200 shadow-lg md:shadow-none transition-transform duration-300 ease-in-out z-10 flex flex-col">
+        <div class="p-6 border-b border-gray-100 hidden md:block">
+            <h1 class="text-2xl font-bold text-green-800 serif">得地為業</h1>
+            <p class="text-sm text-gray-500 mt-1">約書亞記 30 天靈修</p>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto no-scrollbar p-2" id="dayList">
+            <!-- JavaScript will populate this -->
+        </div>
+
+        <div class="p-4 border-t border-gray-100 bg-gray-50 text-center text-xs text-gray-400">
+            剛強壯膽，得地為業
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden relative w-full" id="mainContentArea">
+        <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-0 hidden md:hidden"></div>
+
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 lg:p-12 scroll-smooth" id="contentContainer">
+            <div id="devotionalContent" class="max-w-3xl mx-auto bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-10 fade-in">
+                <!-- JavaScript will populate this -->
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="max-w-3xl mx-auto flex justify-between mt-8 px-2 pb-8">
+                <button id="prevBtn" class="px-4 py-2 rounded-lg bg-white border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:opacity-50 flex items-center gap-2 transition">
+                    ← 上一天
+                </button>
+                <button id="nextBtn" class="px-4 py-2 rounded-lg bg-green-600 text-white hover:bg-green-700 disabled:opacity-50 flex items-center gap-2 shadow-sm transition">
+                    下一天 →
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 30 Days of Devotional Data for Joshua
+        const devotionals = [
+            {
+                day: 1,
+                title: "面對失去與開始",
+                scripture_range: "約書亞記 1:1-2",
+                scripture_text: "耶和華的僕人摩西死了以後，耶和華曉諭摩西的幫手，嫩的兒子約書亞，說：<span class='highlight-verse'>「我的僕人摩西死了。現在你要起來，和眾百姓過這約旦河，往我所要賜給以色列人的地去。」</span>",
+                story: "故事的開頭，是一場巨大的失落。「摩西死了」。對約書亞來說，摩西不僅是領袖，更是屬靈的父親、遮蓋與安全感。當這棵大樹倒下，約書亞面對的是未知的前途和一群難搞的百姓。恐懼、自我懷疑必定像潮水般襲來。<br><br>但神沒有讓約書亞停留在哀傷中，祂說：「現在你要起來。」生命中有些篇章必須結束，新的篇章才能展開。神沒有因為摩西的死而停止祂的計畫。你的生命中是否也有某個「摩西」（依賴的人、穩定的環境、一段關係）消失了？不要怕，這不是結束，這是神對你說「現在你要起來」的時刻。倚靠神，而非倚靠人，是你跨越的第一步。",
+                reflection: [
+                    "你生命中是否有某個「結束」，讓你感到害怕或不知所措？",
+                    "神正在呼召你在哪個領域「起來」，承接新的責任？"
+                ],
+                prayer: "主啊，面對失去與改變，我承認我會害怕。但感謝祢，祢的計畫不因環境改變而停止。求祢賜我勇氣，從哀傷中站起來，迎接新的開始。阿們。"
+            },
+            {
+                day: 2,
+                title: "恐懼的解藥",
+                scripture_range: "約書亞記 1:9",
+                scripture_text: "<span class='highlight-verse'>「我豈沒有吩咐你嗎？你當剛強壯膽！不要懼怕，也不要驚惶；因為你無論往哪裡去，耶和華你的神必與你同在。」</span>",
+                story: "神三次對約書亞說「當剛強壯膽」。這反過來說明，約書亞當時內心可能充滿了軟弱與膽怯。神沒有責備他的膽怯，也沒有給他一本「戰爭攻略」，神給他的唯一保證是：「我必與你同在」。<br><br>在心理諮商室裡，我們常發現「孤單」是恐懼的根源。小孩子走夜路，如果有父親牽著手，就不會怕黑。人生的挑戰（無論是失業、疾病或人際衝突）之所以可怕，是因為我們覺得必須「獨自面對」。但神今天對你說：你不是一個人。剛強不是因為你能力強，而是因為你的靠山強。那位創造宇宙的主，承諾與你同在，這就是恐懼的解藥。",
+                reflection: [
+                    "這週有什麼事情讓你感到「驚惶」或「懼怕」？",
+                    "試著閉上眼，想像神正握著你的手，對你說：「我在這裡，我們一起面對。」"
+                ],
+                prayer: "親愛的天父，謝謝祢知道我的膽怯。我不求環境變得容易，只求祢的同在顯得真實。因為有祢同在，我就能剛強壯膽。阿們。"
+            },
+            {
+                day: 3,
+                title: "意外的恩典",
+                scripture_range: "約書亞記 2:1, 11",
+                scripture_text: "探子來到一個妓女名叫喇合的家裡……喇合說：<span class='highlight-verse'>「我們一聽見這些事，心就消化了……因為耶和華你們的神本是上天下地的神。」</span>",
+                story: "喇合，一個外邦妓女，住在城牆邊緣，是被社會邊緣化的人。按理說，她應該是以色列人的敵人，是該被毀滅的對象。但因著她聽見神的大能，並選擇相信，她竟然成為了耶穌家譜中的一員。<br><br>這是何等震撼的恩典！在我們以為最不可能的地方，神卻藏著祂的寶貝。我們常帶著有色眼鏡看人，認為某些人「太糟糕」、「沒救了」，或者覺得自己過去犯了太多錯，不配被神使用。但喇合的故事告訴我們：信心可以跨越出身與過去。神不看你的履歷表，神看的是你現在對祂的回應。無論過去多麼不堪，只要轉向神，那裡就有紅繩垂下的拯救。",
+                reflection: [
+                    "你是否曾因為過去的過犯，覺得自己不配得神的恩典？",
+                    "你身邊是否有被你貼上「沒救了」標籤的人？神是否可能正在動工？"
+                ],
+                prayer: "主啊，讚美祢是超越偏見的神。謝謝祢的恩典臨到像喇合這樣的人，也臨到我身上。求祢除去我的自卑與驕傲，單單誇耀祢的救恩。阿們。"
+            },
+            {
+                day: 4,
+                title: "信心的紅繩",
+                scripture_range: "約書亞記 2:18, 21",
+                scripture_text: "探子說：你要把這條朱紅線繩繫在縋我們下去的窗戶上……<span class='highlight-verse'>「於是女人打發他們去了，就將朱紅線繩繫在窗戶上。」</span>",
+                story: "喇合與探子立了約，但危機還沒解除。在耶利哥城倒塌之前，她必須做一個動作：把紅繩繫在窗戶上。這條紅繩在堅固的城牆上顯得微不足道，甚至有些可笑，但這是她得救的唯一記號。每天看著這條繩子，她都在操練信心：「神說話算話嗎？」<br><br>這條朱紅線繩預表了基督的寶血。很多時候，我們在困境中，手中握著的似乎只有一根細細的應許（一句經文、一個感動），環境卻依然險惡。信心，就是在眼見還未成就時，依然把「紅繩」掛出去。無論世界如何動盪，只要你在基督的寶血遮蓋下，你就是安全的。別把紅繩收起來，那是你與神立約的記號。",
+                reflection: [
+                    "你生命中的「紅繩」（神給你的應許）是什麼？",
+                    "當等待的時間拉長，你是否仍願意將這應許掛在窗口，不失去盼望？"
+                ],
+                prayer: "主啊，當毀滅臨近時，我要緊緊抓住祢的應許。那條朱紅線繩是我的盼望，我相信在基督裡，我必不致羞愧。阿們。"
+            },
+            {
+                day: 5,
+                title: "先自潔，後奇事",
+                scripture_range: "約書亞記 3:5",
+                scripture_text: "約書亞吩咐百姓說：<span class='highlight-verse'>「你們要自潔，因為明天耶和華必在你們中間行奇事。」</span>",
+                story: "以色列人站在約旦河邊，面對波濤洶湧的河水，他們期待神行神蹟開路。但約書亞頒布的命令不是「準備造橋」或「練習游泳」，而是「自潔」。<br><br>我們常急著要神解決問題（行奇事），卻忽略了神更看重我們與祂的關係（聖潔）。「自潔」意味著調整焦點，除去心中的雜念與罪，專心對準神。如果我們的心塞滿了焦慮、不信或隱藏的罪，就算神蹟發生了，我們也看不見，甚至承接不住。神蹟是為了榮耀神，不是為了滿足我們的私慾。如果你渴望看見生命的突破，先從清理內心的房間開始吧。",
+                reflection: [
+                    "你現在最渴望神在哪件事上行奇事？",
+                    "為了迎接神的作為，你在心態或生活習慣上，有什麼需要「自潔」調整的？"
+                ],
+                prayer: "主啊，我渴望看見祢的作為。求聖靈光照我，除去我生命中的雜質與攔阻，讓我預備好自己，承接祢要賜下的奇事。阿們。"
+            },
+            {
+                day: 6,
+                title: "濕了腳，水才開",
+                scripture_range: "約書亞記 3:15-16",
+                scripture_text: "抬約櫃的祭司腳一入水……<span class='highlight-verse'>「那從上往下流的水，便在極遠之地……停住，立起成壘。」</span>",
+                story: "過紅海時，是水先分開，人再走過去；但過約旦河時，是腳先踩入水，水才分開。當時是漲水季節，河水氾濫，踏入湍急的河流需要極大的勇氣。這就是「成熟信心的考驗」。<br><br>初信時，神常給我們先看見神蹟再相信；但生命成長後，神要我們先相信並行動，神蹟才會發生。你是否在等環境完全順利了才開始服事？是否在等錢存夠了才開始奉獻？是否在等對方先道歉了才願意饒恕？神說：「你先踏下去。」信心的第一步往往是違反直覺的，也是最濕、最冷的，但當你憑信踏出那一步，你將看見阻擋你的河水在你面前分開。",
+                reflection: [
+                    "神是否正感動你去做某件事，但你在等「水先分開」？",
+                    "今天，你可以踏出哪一小步（那怕是濕了腳），來回應神的呼召？"
+                ],
+                prayer: "主啊，賜我勇氣，不憑眼見，只憑應許。即使河水洶湧，我願抬起腳步踏入水中，相信祢必為我開路。阿們。"
+            },
+            {
+                day: 7,
+                title: "記號的力量",
+                scripture_range: "約書亞記 4:6-7",
+                scripture_text: "這些石頭在你們中間可以作為證據。日後你們的子孫問你們說：這些石頭是什麼意思？……<span class='highlight-verse'>「這些石頭要做以色列人永遠的紀念。」</span>",
+                story: "過河後，神吩咐他們做一件事：撿十二塊石頭立為記號。為什麼？因為人是健忘的。在危機中我們會迫切禱告，但危機一過，我們很快就會忘記神的恩典，甚至在下一個困難面前又開始埋怨。<br><br>這些石頭是「恩典的固態硬碟」。當未來的世代或自己在低谷中懷疑神時，這些石頭會說話：「看，神曾經這樣帶領過！」我們需要常常數算恩典。你的生命中有沒有這樣的「石頭」？或許是一本寫滿禱告蒙應允的日記，或許是一個象徵神恩典的物品。不要讓恩典流失，把它立起來，成為你信心軟弱時的支柱。",
+                reflection: [
+                    "回想過去一年，神在哪件事上特別幫助了你？",
+                    "你可以用什麼方式（寫下、分享、紀念物）立下這塊恩典的石頭？"
+                ],
+                prayer: "主啊，赦免我的健忘。我要數算祢的恩典，將祢的作為銘刻在心。願這些恩典的記號，成為我未來面對挑戰時信心的確據。阿們。"
+            },
+            {
+                day: 8,
+                title: "滾去羞辱",
+                scripture_range: "約書亞記 5:9",
+                scripture_text: "耶和華對約書亞說：<span class='highlight-verse'>「我今日將埃及的羞辱從你們身上滾去了。」</span>因此那地方名叫吉甲，直到今日。",
+                story: "在即將攻打耶利哥的前夕，神竟然叫以色列全軍行割禮。從戰略上看，這簡直是自殺行為，因為傷口疼痛會讓他們失去戰鬥力。但神要處理的不是戰力，而是身份。<br><br>這群新生代雖然離開了埃及，但奴隸的恥辱感可能還黏在他們心上。「吉甲」的意思是「滾去」。透過割禮（立約的記號），神宣告：你們不再是埃及的奴隸，你們是神的子民。在面對你生命中的「耶利哥城」（巨大的挑戰）之前，你必須先解決身份認同的問題。如果你帶著受害者心態、帶著過去的羞恥感去爭戰，你必失敗。今天，讓神把你過去的羞辱滾去，抬頭挺胸地以神兒女的身份站立。",
+                reflection: [
+                    "是否有過去的失敗或羞恥感，至今仍影響著你的自我價值？",
+                    "宣告神的話：「埃及的羞辱已滾去了！」你現在是尊貴的神兒女。"
+                ],
+                prayer: "主啊，謝謝祢在吉甲的作為。我拒絕再活在過去的羞恥和失敗中。我是祢的兒女，是新造的人。求祢讓這榮耀的身份成為我力量的來源。阿們。"
+            },
+            {
+                day: 9,
+                title: "誰是元帥？",
+                scripture_range: "約書亞記 5:13-14",
+                scripture_text: "約書亞靠近耶利哥的時候……見有一個人，手裡有拔出來的刀……約書亞問他說：你是幫助我們呢，是幫助我們敵人呢？他回答說：<span class='highlight-verse'>「不是的，我來是要作耶和華軍隊的元帥。」</span>",
+                story: "約書亞作為統帥，他在戰前偵查，心裡盤算著敵我。看到這神秘人，他本能地問：「你是哪一邊的？」這是我們常問的問題：「神啊，祢是站在我這邊幫我，還是不幫我？」<br><br>那人的回答是當頭棒喝：「不是的（No）。」神不是來選邊站的，神不是來當你的助手，神是來當「元帥」（主宰）的。問題不是神是否幫助你，而是你是否站在神那一邊？是否順服祂的指揮？如果你想把神當作達成你目標的工具，你會失望；但如果你交出指揮權，脫下鞋子承認祂的主權，你將看見元帥的得勝。放下你的劇本，讓神來導這齣戲吧。",
+                reflection: [
+                    "在你的禱告中，你是要求神來配合你的計畫，還是尋求神的帶領？",
+                    "在你目前面臨的爭戰中，誰是元帥？是你自己，還是耶穌？"
+                ],
+                prayer: "主啊，我常把祢當作許願池，求祢赦免。我願脫下鞋子，交出主權。祢是元帥，我是精兵。請祢發號施令，我願順服跟隨。阿們。"
+            },
+            {
+                day: 10,
+                title: "繞行的信心",
+                scripture_range: "約書亞記 6:2-3",
+                scripture_text: "耶和華曉諭約書亞說：看哪，我已經把耶利哥和耶利哥的王……交在你手中。<span class='highlight-verse'>「你們的一切兵丁要圍繞這城，一日圍繞一次，六日都要這樣行。」</span>",
+                story: "攻打堅固城池耶利哥，神的戰術竟然是「繞城」。沒有攻城車，沒有雲梯，只有沈默的繞行和最後的呼喊。這對習慣理性分析的人來說，簡直是荒謬且浪費時間。敵人在城牆上看著，恐怕也在嘲笑他們。<br><br>但這就是信心的功課：在看似無效的順服中，堅持到底。繞城是為了什麼？是為了讓百姓在沈默中，不再看高大的城牆，而是專注於隊伍中的約櫃（神的同在）。很多時候，神要我們在困難面前「繞行」——持續禱告、持續敬拜、持續讀經，即使環境看似毫無改變。這不是浪費時間，這是信心的累積。當時候滿足，信心爆發的呼喊將震塌城牆。",
+                reflection: [
+                    "你是否正在做一些看似「無效」的屬靈操練（如持續為某人禱告）？",
+                    "不要因沒看見立即的果效而放棄。你願意繼續「繞城」嗎？"
+                ],
+                prayer: "主啊，當祢的方法違反我的理性時，求祢賜我順服的心。我不看城牆的高大，只看約櫃的榮耀。我願在沈默中堅持，直到看見祢的得勝。阿們。"
+            },
+            {
+                day: 11,
+                title: "沈默後的呼喊",
+                scripture_range: "約書亞記 6:10, 20",
+                scripture_text: "約書亞吩咐百姓說：你們不可呼喊，不可出聲……<span class='highlight-verse'>「於是百姓呼喊，祭司也吹角……城牆就塌陷，百姓便上去進城，各人往前直上，將城奪取。」</span>",
+                story: "前六天的沈默是極難的熬煉。想抱怨嗎？不能說；想出主意嗎？不能說；想表達恐懼嗎？閉嘴。這沈默是對付我們的「血氣」和「嘴巴」。我們太愛說話了，太愛用嘴巴評論環境。神要他們閉口，直到信心在裡面發酵成熟。<br><br>到了第七天，那聲呼喊不是情緒的發洩，而是信心的宣告！他們是在城牆還沒倒的時候就呼喊了。這是誇勝的呼喊。如果你正面對久攻不下的難處，試著停止抱怨（沈默），專注於神，然後憑信心發出讚美的呼喊。讚美是屬靈的重型武器，它能震動靈界的根基。",
+                reflection: [
+                    "面對困難，你嘴裡發出的是抱怨的話，還是信心的讚美？",
+                    "試著為你還沒看見的得勝，先向神發出感謝的呼喊。"
+                ],
+                prayer: "主啊，求祢守住我的口，不說洩氣與抱怨的話。我要在信心中讚美祢，相信當我發出讚美的聲音時，仇敵的營壘就要崩塌。阿們。"
+            },
+            {
+                day: 12,
+                title: "信守承諾的神",
+                scripture_range: "約書亞記 6:22-23",
+                scripture_text: "約書亞吩咐……說：你們進那妓女的家，照著你們向她所起的誓，將那女人……帶出來。<span class='highlight-verse'>「……便將喇合與她的父母、弟兄……都帶出來，安置在以色列的營外。」</span>",
+                story: "在混亂的屠城戰火中，整座耶利哥城都在毀滅，唯獨那掛著紅繩的房子屹立不搖。約書亞沒有忘記承諾，神更沒有忘記。喇合一家被帶出來，從毀滅的中心進入了恩典的營地。<br><br>這畫面極具安慰力：神認識屬於祂的人。在千萬人中，神認得那條信心的紅繩。無論這世界如何動盪審判，神必保守屬祂的兒女。同時，這也提醒我們，作為神的子民，我們也要成為「守約」的人。喇合的信心救了全家，你一個人的信心，也能成為全家得救的橋樑。不要輕看你手中的紅繩，它是全家得救的記號。",
+                reflection: [
+                    "你是否相信神會為了你，在毀滅中施行特別的保護？",
+                    "你是否願意像喇合一樣，迫切地為家人的得救代求？"
+                ],
+                prayer: "信實的主，謝謝祢守約施慈愛。在動盪的世代，祢是我的避難所。求祢使用我，成為我家人的祝福，將救恩帶給他們。阿們。"
+            },
+            {
+                day: 13,
+                title: "為何會失敗？",
+                scripture_range: "約書亞記 7:4-5",
+                scripture_text: "於是民中約有三千人上那裡去，竟在艾城人面前逃跑了。<span class='highlight-verse'>「……以色列人的心就消化，如水一樣。」</span>",
+                story: "剛剛攻下銅牆鐵壁的耶利哥，卻在小小的艾城吃了敗仗。36人死亡，全軍士氣崩潰。約書亞痛苦地撕裂衣服，問神為什麼。我們常以為，只要神同在，就應該戰無不勝。但艾城的失敗提醒我們：屬靈的得勝不是「自動駕駛」。<br><br>失敗的原因通常有二：一是驕傲輕敵（探子說艾城人少，不用勞師動眾），二是隱藏的罪（亞干竊取當滅之物）。驕傲讓我們倚靠自己，罪讓我們失去神的同在。當你在生活或服事中遭遇莫名的挫敗時，別急著怪環境，先安靜下來省察：我是否輕忽了？或者我生命中是否有未處理的破口？",
+                reflection: [
+                    "最近是否有哪次失敗，是因為你太過自信、沒有求問神而造成的？",
+                    "當挫折來臨時，你的反應是抱怨神，還是尋求神的光照？"
+                ],
+                prayer: "主啊，當我遭遇失敗時，求祢光照我的心。除去我的驕傲與隱而未現的罪。讓我明白，沒有祢的同在，即使是小小的艾城我也無法勝過。阿們。"
+            },
+            {
+                day: 14,
+                title: "連累的網羅",
+                scripture_range: "約書亞記 7:11-12",
+                scripture_text: "<span class='highlight-verse'>「以色列人犯了罪，違背了我所吩咐他們的約，取了當滅的物……」</span>因此，以色列人在仇敵面前站立不住。",
+                story: "亞干一個人犯罪，神卻說「以色列人（全體）」犯了罪。一個人的私慾，導致了整個團體的失敗。我們常以為：「這是我私人的事，不關別人的事。」但在屬靈的身體裡，肢體是相連的。<br><br>亞干拿了一件示拿衣服和金銀，埋在帳棚下。他以為沒人看見，但神看見了。私慾的滿足是短暫的，代價卻是慘痛的。隱藏的罪就像癌症細胞，會擴散並吞噬生命的力量。如果你發現自己在仇敵面前「站立不住」，常常軟弱失敗，可能需要檢視一下，你的生命帳棚底下，是否埋藏了什麼不該有的東西？把它挖出來吧，在光中才有醫治。",
+                reflection: [
+                    "你生命中是否有「亞干的當滅之物」（隱藏的罪、不潔的習慣）？",
+                    "這隱藏的事物如何影響了你與神、與人的關係？"
+                ],
+                prayer: "主啊，求祢鑒察我。若我有隱藏的罪，求祢賜我勇氣承認並悔改。我不願因一時的私慾，失去祢的同在與祝福。求祢潔淨我。阿們。"
+            },
+            {
+                day: 15,
+                title: "承認與除罪",
+                scripture_range: "約書亞記 7:19-20",
+                scripture_text: "約書亞對亞干說：我兒，我勸你將榮耀歸給耶和華……亞干回答約書亞說：<span class='highlight-verse'>「我實在得罪了耶和華以色列的神，做了一件這樣的事……」</span>",
+                story: "這是一個悲傷但必要的時刻。為了恢復神的同在，罪必須被對付。約書亞稱亞干為「我兒」，帶著痛心的勸勉。亞干認罪了，但可惜是在被抽籤抓出來之後。如果是早一點主動悔改，結局是否會不同？<br><br>神是聖潔的，祂無法與罪共存。除罪的過程是痛苦的（亞干被處死），這預表了我們必須對罪採取「絕不妥協」的態度。我們不能一邊享受罪中之樂，一邊期待神的祝福。亞割谷（連累之谷）後來成為了指望之門（何西阿書 2:15）。當我們徹底處理罪，雖然會有痛楚，但那是恢復盼望的開始。",
+                reflection: [
+                    "對於罪，你的態度是「即使被發現才認」，還是「主動尋求潔淨」？",
+                    "你是否願意將那些攔阻你生命的罪，徹底地對付與清除？"
+                ],
+                prayer: "公義又慈愛的神，我知道罪會隔絕我與祢。求祢賜我恨惡罪惡的心，不給魔鬼留地步。願我在祢面前常存清潔的心。阿們。"
+            },
+            {
+                day: 16,
+                title: "反敗為勝的機會",
+                scripture_range: "約書亞記 8:1",
+                scripture_text: "耶和華對約書亞說：<span class='highlight-verse'>「不要懼怕，也不要驚惶。你起來，率領一切兵丁上艾城去，我已經把艾城的王……和地，都交在你手裡。」</span>",
+                story: "處理完亞干的罪後，神立刻對約書亞說：「不要懼怕……起來……上艾城去。」這是第二次機會！神沒有因為一次失敗就廢棄約書亞，也沒有叫他們繞過艾城。在哪裡跌倒，就要在哪裡站起來。<br><br>這次，神賜下了具體的伏兵策略，以色列人最終大獲全勝。失敗不可怕，可怕的是在失敗中失去信心。只要罪的問題解決了，神的同在恢復了，昨天的失敗戰場，今天就能成為得勝的紀念碑。如果你曾經搞砸了，別躺在地上自憐。聽神的聲音：「起來！」神已為你預備了反敗為勝的劇本。",
+                reflection: [
+                    "你是否因為過去的失敗而不敢再次嘗試？",
+                    "神是給予第二次機會的神。你願意領受這份恩典，重新面對挑戰嗎？"
+                ],
+                prayer: "主啊，感謝祢沒有因我的失敗而放棄我。既然罪已蒙赦免，我就要靠祢重新站立。求祢賜我智慧與策略，在跌倒的地方經歷祢的得勝。阿們。"
+            },
+            {
+                day: 17,
+                title: "山谷中的宣讀",
+                scripture_range: "約書亞記 8:34-35",
+                scripture_text: "隨後，約書亞將律法上祝福和咒詛的話……都宣讀了一遍。<span class='highlight-verse'>「……沒有一句不宣讀給以色列全會眾聽的。」</span>",
+                story: "在艾城大勝之後，約書亞做了一件奇怪的事。他沒有乘勝追擊，而是把軍隊帶到以巴路山和基利心山，舉行了一場盛大的「讀經聚會」。在兩山之間，他宣讀律法，一半人回應阿們，確認祝福與咒詛。<br><br>這提醒我們：屬靈的根基比外在的征服更重要。如果我們贏得了全世界，卻失去了真理的準則，那是最大的失敗。在忙碌的服事或生活衝刺中，我們需要停下來，重新校對我們的生命是否對準神的話語。不要讓勝利沖昏頭，要讓真理成為你腳前的燈。定期的靈修、聚會，就是我們生命中的「以巴路山時刻」。",
+                reflection: [
+                    "你有多久沒有認真地、完整地讀神的話語了？",
+                    "在忙碌中，你是否願意撥出時間，重新確認你與神的聖約？"
+                ],
+                prayer: "主啊，願祢的話語常在我心裡。在人生的順境或逆境中，求祢讓我緊緊抓住真理，不偏左右。願我的一生都行在祢的蒙福之道上。阿們。"
+            },
+            {
+                day: 18,
+                title: "被外表欺騙",
+                scripture_range: "約書亞記 9:14-15",
+                scripture_text: "<span class='highlight-verse'>「以色列人受了他們些食物，並沒有求問耶和華。」</span>於是約書亞與他們講和……",
+                story: "基遍人假裝成遠方來的使者，穿著破鞋、拿著發霉的餅。約書亞和首領們看著這些「證據」，憑著常識判斷：他們沒威脅，可以立約。結果，他們被騙了。經文點出關鍵：「並沒有求問耶和華」。<br><br>這是我們常犯的錯——過度倚靠經驗與眼見。當事情看起來很合理、很有利，或者對方看起來很可憐、很誠懇時，我們就覺得「不用麻煩神了，我自己決定就好」。魔鬼常偽裝成光明天使，世界充滿了美麗的謊言。屬靈的敏銳度，來自於凡事求問。不論大事小事，養成一個習慣：先問問神。少一點衝動，多一點禱告，就能少走許多冤枉路。",
+                reflection: [
+                    "最近做決定時，你是憑眼見、經驗，還是先求問神？",
+                    "你是否曾在「看起來不錯」的事情上跌倒？這給你什麼教訓？"
+                ],
+                prayer: "全知的主，求祢赦免我常倚靠自己的聰明。求祢賜我屬靈的辨別力，在做任何決定前，先尋求祢的面。我不願被眼見欺哄，願遵行祢的旨意。阿們。"
+            },
+            {
+                day: 19,
+                title: "大膽的禱告",
+                scripture_range: "約書亞記 10:12-13",
+                scripture_text: "約書亞就禱告耶和華……說：<span class='highlight-verse'>「日頭啊，你要停在基遍；月亮啊，你要止在亞雅崙谷。」</span>……日頭在天當中停住，不急速下落，約有一日之久。",
+                story: "為了徹底擊敗五王聯軍，約書亞發現時間不夠了。他做了一個史上最瘋狂的禱告：叫太陽停下來！神聽了他的禱告。這讓我們看見，一個與神同行的人，他的禱告可以多麼有權柄。<br><br>我們常不敢做大膽的禱告，因為我們覺得「這不可能」、「神不會理這種小事」。但約書亞是為了神的榮耀、為了完成神的託付而求。當你的渴望與神的心意對齊時，你可以放膽祈求不可能的事。不要用你的理性限制神的作為。你的禱告有多大，顯明你信的神有多大。為著神國度的緣故，大膽張口吧！",
+                reflection: [
+                    "你的禱告是否常侷限於「安全範圍」內？",
+                    "有什麼「不可能的事」，是神感動你為之迫切祈求的？"
+                ],
+                prayer: "行奇事的神，求祢擴張我的信心。我不願再做不痛不癢的禱告。願我能貼近祢的心意，發出大膽的呼求，看見祢榮耀的彰顯。阿們。"
+            },
+            {
+                day: 20,
+                title: "徹底的順服",
+                scripture_range: "約書亞記 11:15",
+                scripture_text: "耶和華怎樣吩咐他僕人摩西，摩西就怎樣吩咐約書亞，約書亞也照樣行。<span class='highlight-verse'>「凡耶和華所吩咐摩西的，約書亞沒有一件懈怠不行的。」</span>",
+                story: "這句評語是對約書亞一生最高的讚譽。在長達多年的征戰中，面對各種敵人、戰利品和複雜局勢，約書亞始終堅持一個原則：照神說的做。「沒有一件懈怠不行」，這代表了徹底的順服。<br><br>我們常喜歡「選擇性順服」——容易的、合理的、有好處的就做；難的、要付代價的就打折。但打折的順服就是不順服。約書亞的得勝不是靠運氣，而是靠紀律。靈命的成熟，不在於你懂多少聖經知識，而在於你落實了多少。忠心，就是把神吩咐的每一件小事，都當作大事來完成。",
+                reflection: [
+                    "在順服神的事上，你是否有「懈怠」或「打折」的地方？",
+                    "求神光照一件你一直拖延未做的事，今天就去執行。"
+                ],
+                prayer: "主啊，求祢賜我忠心的靈。我不願做一個只聽道不行道的人。願我的生命像約書亞一樣，對祢的吩咐沒有一件懈怠。阿們。"
+            },
+            {
+                day: 21,
+                title: "還有許多的地",
+                scripture_range: "約書亞記 13:1",
+                scripture_text: "約書亞年紀老邁，耶和華對他說：<span class='highlight-verse'>「你年紀老邁了，還有許多未得之地。」</span>",
+                story: "約書亞打了一輩子的仗，現在老了。神一方面肯定他的辛勞，一方面提醒他：「還有許多未得之地。」這不是指責，而是事實。神的應許是宏大的，我們的一生可能只能完成一部分。<br><br>這提醒我們兩件事：第一，屬靈的追求是無止境的，不要以為自己已經「到了」，只要還活著，就有新的地要得（新的靈命高度、新的服事領域）。第二，要有傳承的眼光。約書亞無法獨自打完所有的仗，他需要分地給支派，讓下一代繼續去征服。不管是個人成長還是教會事工，我們要有「未得之地」的危機感，也要有成全他人的胸襟。",
+                reflection: [
+                    "在你目前的屬靈生命或服事中，你看到的「未得之地」是什麼？",
+                    "你是否安於現狀，還是願意為主繼續擴張境界？"
+                ],
+                prayer: "永恆的主，謝謝祢帶領我走到如今。但我知道前面還有未得之地。求祢除去我的安逸心態，讓我一生都為主奔跑，直到見祢面的日子。阿們。"
+            },
+            {
+                day: 22,
+                title: "專一跟從",
+                scripture_range: "約書亞記 14:10-12",
+                scripture_text: "迦勒說：……看哪，現今我八十五歲了……求你將耶和華那日應許我的這山地給我……<span class='highlight-verse'>「因為他專心跟從耶和華以色列的神。」</span>",
+                story: "迦勒是另一個信心的英雄。45年前，他和約書亞一起窺探迦南地。現在85歲了，他沒有要求退休去養老，反而要求最難打的希伯崙山地，那裡有高大的亞衲族人。他的理由很簡單：日子如何，力量也如何。<br><br>迦勒的力量來自於「專心跟從」。這詞在原文有「滿溢」的意思，表示他對神的順服是全心全意、毫無保留的。年齡不是限制，心態才是。許多人年紀輕輕心卻老了，失去了對神的熱情；迦勒身體老了，心卻像火一樣熱。你對神的愛，是隨著時間冷淡，還是像老酒一樣越陳越香？",
+                reflection: [
+                    "你的信仰熱情是否隨著時間而遞減？",
+                    "效法迦勒的禱告：「主啊，把這山地給我！」求神重燃你心中的火。"
+                ],
+                prayer: "主啊，願我像迦勒一樣，擁有一顆不老的心。無論年紀如何，我要專心跟從祢。求祢將那屬靈的山地賜給我，我要為祢得著它！阿們。"
+            },
+            {
+                day: 23,
+                title: "不但要地，還要泉水",
+                scripture_range: "約書亞記 15:18-19",
+                scripture_text: "押撒對迦勒說：求你賜福給我，你既將南地給我，求你也給我水泉。<span class='highlight-verse'>「她父親就把上泉下泉賜給她。」</span>",
+                story: "迦勒的女兒押撒，是一個有智慧且積極的女子。父親給了她南地（乾燥之地），她不滿足於此，主動求「水泉」。結果父親給了她上泉和下泉。這是一個關於「渴慕」的故事。<br><br>在屬靈上，我們常安於「南地」——有信主的身份，但生命乾渴、缺乏滋潤。神喜歡我們向祂大大張口。你不必只滿足於「得救」，你可以求「聖靈的充滿」、求「恩賜」、求「更深的經歷」。天父是慷慨的，祂預備了上泉（天上的福分）和下泉（地上的供應）要給那些渴慕祈求的人。不要客氣，向天父求水泉吧！",
+                reflection: [
+                    "你的屬靈生命是否處於乾旱的「南地」？",
+                    "試著向神做一個渴慕的禱告，求祂賜給你聖靈的活水泉源。"
+                ],
+                prayer: "豐盛的天父，我不滿足於乾旱的生命。我渴慕祢的活水。求祢將上泉下泉賜給我，讓我的生命成為澆灌他人的園子。阿們。"
+            },
+            {
+                day: 24,
+                title: "鐵車可以趕出",
+                scripture_range: "約書亞記 17:17-18",
+                scripture_text: "約書亞對約瑟家說：……迦南人雖有鐵車，雖是強盛，<span class='highlight-verse'>「你也能把他們趕出去。」</span>",
+                story: "約瑟的子孫抱怨分的地不夠，又藉口說山地的敵人有「鐵車」（當時的高科技武器），太強了打不過。他們想要現成的、容易的祝福。約書亞卻挑戰他們：森林可以砍伐，鐵車可以趕出。<br><br>我們常為自己的停滯找藉口：「我的原生家庭傷害太大」、「我的個性就是這樣」、「環境太艱難」。這些都是我們生命中的「鐵車」。看起來堅不可摧，但在神的應許面前，它們並非不可戰勝。神給的產業需要我們付代價去開墾。不要被鐵車嚇倒，也不要懶惰。靠著神的大能，你的限制可以成為你的拓展。",
+                reflection: [
+                    "你生命中有什麼「鐵車」是你覺得無法勝過的？",
+                    "神說「你也能把他們趕出去」。你願意停止抱怨，開始行動嗎？"
+                ],
+                prayer: "全能的主，我拒絕被恐懼和藉口轄制。雖然敵人有鐵車，但祢是萬軍之耶和華。我要靠祢砍伐森林，趕出強敵，得著祢應許的豐盛。阿們。"
+            },
+            {
+                day: 25,
+                title: "不可耽延",
+                scripture_range: "約書亞記 18:3",
+                scripture_text: "約書亞對以色列人說：<span class='highlight-verse'>「耶和華你們列祖的神所賜給你們的地，你們耽延不去得，要到幾時呢？」</span>",
+                story: "主要的戰爭已經結束，但還有七個支派沒有去得他們的地。他們可能累了，或者滿足於現狀，就賴在吉甲不走了。約書亞責備他們：「要耽延到幾時呢？」<br><br>「耽延」是靈命成長的大敵。我們常說：「等我比較不忙了再來服事」、「等我老了再來好好愛主」、「明天再開始讀經」。這種屬靈的拖延症，會讓我們錯失神的命定。神已經把地賜下了，但你需要「去」得。恩典是神給的，但腳掌是你得踏出去的。別再等明天了，今天就是行動的日子。",
+                reflection: [
+                    "神感動你去做的事，你已經拖延了多久？",
+                    "問自己：「我要耽延到幾時呢？」立志今天就跨出第一步。"
+                ],
+                prayer: "主啊，赦免我的懶惰與拖延。求祢激動我的心，讓我不再安於現狀。我要起來，去得祢所賜的產業。就是現在！阿們。"
+            },
+            {
+                day: 26,
+                title: "逃城與恩典",
+                scripture_range: "約書亞記 20:2-3",
+                scripture_text: "你吩咐以色列人說：你們要照著我藉摩西所曉諭你們的，<span class='highlight-verse'>「為自己設立逃城……使誤殺人的可以逃到那裡。」</span>",
+                story: "在充滿殺戮與征服的約書亞記中，設立「逃城」彰顯了神的另一面——公義中的憐憫。對於那些無心犯錯、誤殺人的人，神預備了避難所，讓他們不被報血仇的人殺害。這預表了耶穌基督是我們永遠的逃城。<br><br>我們都曾犯錯，都曾得罪神，按律法我們該死。但因著耶穌，我們有了藏身之處。逃城的大門永遠是敞開的，道路是修直的。這也提醒我們，要成為別人的「逃城」。當身邊的人犯錯、受傷時，教會和我們的心，是否是一個可以讓他們感到安全、被接納、有機會重來的地方？",
+                reflection: [
+                    "你是否經歷過在耶穌裡得蒙赦免的平安？",
+                    "你能不能對犯錯的人多一點憐憫，成為他們的避難所？"
+                ],
+                prayer: "慈愛的主，謝謝祢做我的逃城，遮蓋我一切的過犯。求祢也給我寬廣的心，接納受傷與軟弱的人，讓他們在我身上看見祢的恩典。阿們。"
+            },
+            {
+                day: 27,
+                title: "誤會與溝通",
+                scripture_range: "約書亞記 22:12, 34",
+                scripture_text: "以色列人一聽見，就聚集……要上去攻打他們……<span class='highlight-verse'>「流便人、迦得人給壇起名叫證壇，意思說：這壇在我們中間證明耶和華是神。」</span>",
+                story: "河東的兩個半支派在回家路上築了一座大壇，河西的支派以為他們要背叛神，差點引發內戰。幸好非尼哈帶人先去「溝通」，才發現這是一場誤會——那座壇不是為了獻祭，而是為了「作證」，怕以後被遺忘。<br><br>這故事教導我們「溝通」的重要性。在教會或人際關係中，我們常憑猜測去論斷別人的動機：「他一定是驕傲」、「他就是不屬靈」。這往往引發不必要的衝突。屬靈人不是不問青紅皂白就定罪，而是願意傾聽、願意查驗。這座「證壇」最終成為了合一的記號。多一點詢問，少一點預設立場，魔鬼就無法在我們中間製造分裂。",
+                reflection: [
+                    "你最近是否對某人有誤解或不滿？你是否願意先去溝通釐清？",
+                    "在衝突一觸即發時，求神賜你智慧，作使人和睦的人。"
+                ],
+                prayer: "和平的主，求祢保守我在人際關係中不輕易動怒，不隨意論斷。賜我謙卑溝通的智慧，化解誤會，持守聖靈所賜合而為一的心。阿們。"
+            },
+            {
+                day: 28,
+                title: "專靠耶和華",
+                scripture_range: "約書亞記 23:8",
+                scripture_text: "<span class='highlight-verse'>「只要照著你們到今日所行的，專靠耶和華你們的神。」</span>",
+                story: "約書亞臨終前，召聚了領袖們。他沒有談論戰術，沒有誇耀功績，只叮嚀一件事：「專靠耶和華」。原文的意思是「緊緊黏住」神，像膠水一樣分不開。<br><br>約書亞知道，未來的敵人不再是城牆和巨人，而是誘惑。迦南地的偶像、文化會慢慢腐蝕他們的心。唯一的保守方法，就是「緊緊黏住」神。在這個充滿誘惑的世代，我們很容易分心。我們靠勢力、靠才幹、靠關係，卻忘了「專靠」神。如果你覺得靈命軟弱，通常是因為你跟神的關係「鬆脫」了。檢查一下，你現在是黏著世界，還是黏著神？",
+                reflection: [
+                    "有什麼事物正在拉扯你，使你無法「專靠」神？",
+                    "想像自己緊緊抱住神，以此作為今天生活的態度。"
+                ],
+                prayer: "主啊，這世界充滿拉力，但我願緊緊黏住祢。祢是我的生命，我的力量。求祢保守我的心，不偏左右，專一愛祢。阿們。"
+            },
+            {
+                day: 29,
+                title: "至於我和我家",
+                scripture_range: "約書亞記 24:15",
+                scripture_text: "若是你們以事奉耶和華為不好，今日就可以選擇所要事奉的……<span class='highlight-verse'>「至於我和我家，我們必定事奉耶和華。」</span>",
+                story: "這是約書亞記最經典的宣告。在示劍，約書亞要求百姓做一個決定：選神，還是選偶像？他不僅挑戰別人，更率先表態：「至於我和我家，我們必定事奉耶和華。」這是一個家長的屬靈擔當。<br><br>信仰不能騎牆，不能又要神又要世界。你必須做出選擇。而作為家庭或小組的領袖，你的選擇會影響跟隨你的人。約書亞沒有說「至於我」，他說「至於我和我家」。你有沒有為你的家庭立下這樣的界線？在這個價值觀混亂的時代，我們需要更多像約書亞一樣的父親和母親，站出來堅定地說：我們家是屬神的！",
+                reflection: [
+                    "你的家庭現在是以什麼為中心？是成績、金錢，還是神？",
+                    "試著為你的家庭做一個屬靈的宣告，將全家重新奉獻給主。"
+                ],
+                prayer: "主啊，我願在家庭中設立祢的寶座。無論世界潮流如何，至於我和我家，我們必定事奉祢。求祢賜福我的家，成為榮耀祢的見證。阿們。"
+            },
+            {
+                day: 30,
+                title: "影響力的傳承",
+                scripture_range: "約書亞記 24:31",
+                scripture_text: "<span class='highlight-verse'>「約書亞在世和約書亞死後，那些知道耶和華為以色列人所行諸事的長老還在的時候，以色列人事奉耶和華。」</span>",
+                story: "約書亞記以三個葬禮結束（約書亞、約瑟的骸骨、以利亞撒）。這象徵一個時代的結束。經文悲傷地暗示：當這些認識神的長老死後，下一代就不知道神了（士師記的開端）。<br><br>這給我們極大的警示：信仰如果沒有傳承，只有一代的復興。約書亞成功地帶領百姓進迦南，但在信仰教育上似乎留下了隱憂。我們不僅要自己經歷神，更要把「知道耶和華所行的事」傳給下一代。你的故事、你的見證，必須告訴你的孩子、你的門徒。靈修旅程的結束，是傳承使命的開始。願我們都能成為那留得下屬靈遺產的人。",
+                reflection: [
+                    "你希望留給下一代（兒女或屬靈晚輩）什麼樣的屬靈遺產？",
+                    "這30天的旅程結束了，你願意將這份感動分享給誰？"
+                ],
+                prayer: "主啊，感謝祢這30天的帶領。求祢讓我成為傳承信仰的人，不讓復興止於我這一代。願祢的作為世世代代被傳頌。奉耶穌的名，阿們。"
+            }
+        ];
+
+        // App Logic
+        let currentDayIndex = 0;
+
+        function renderSidebar() {
+            const sidebar = document.getElementById('dayList');
+            sidebar.innerHTML = devotionals.map((devotional, index) => `
+                <div onclick="selectDay(${index})" 
+                     class="cursor-pointer p-4 border-b border-gray-50 hover:bg-gray-50 transition flex items-center gap-3 ${index === currentDayIndex ? 'active-day' : ''}">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full ${index === currentDayIndex ? 'bg-green-600 text-white' : 'bg-gray-200 text-gray-600'} flex items-center justify-center text-sm font-bold">
+                        ${devotional.day}
+                    </div>
+                    <div class="overflow-hidden">
+                        <div class="text-sm font-medium truncate">${devotional.title}</div>
+                        <div class="text-xs text-gray-400 truncate">${devotional.scripture_range}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderContent(index) {
+            const container = document.getElementById('devotionalContent');
+            const data = devotionals[index];
+
+            // Reset animation
+            container.classList.remove('fade-in');
+            void container.offsetWidth; // trigger reflow
+            container.classList.add('fade-in');
+
+            // Generate Reflection HTML
+            const reflectionHtml = data.reflection.map(q => `<li class="mb-2">${q}</li>`).join('');
+
+            container.innerHTML = `
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">Day ${data.day}</span>
+                    <span class="text-gray-500 text-sm font-medium">${data.scripture_range}</span>
+                </div>
+                
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 serif">${data.title}</h2>
+                
+                <div class="bg-gray-50 border-l-4 border-green-500 p-4 mb-8 text-gray-700 leading-relaxed rounded-r">
+                    ${data.scripture_text}
+                </div>
+                
+                <div class="story-content text-lg mb-8">
+                    ${data.story}
+                </div>
+
+                 <div class="bg-amber-50 p-6 rounded-xl border border-amber-100 mb-6">
+                    <h3 class="text-amber-800 font-bold mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        深度默想
+                    </h3>
+                    <ul class="list-disc pl-5 text-gray-700 space-y-1">
+                        ${reflectionHtml}
+                    </ul>
+                </div>
+                
+                <div class="bg-green-50 p-6 rounded-xl border border-green-100">
+                    <h3 class="text-green-800 font-bold mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        回應禱告
+                    </h3>
+                    <p class="text-gray-700 italic">
+                        ${data.prayer}
+                    </p>
+                </div>
+            `;
+
+            // Update buttons state
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === devotionals.length - 1;
+            
+            // Scroll to top of content
+            document.getElementById('contentContainer').scrollTop = 0;
+        }
+
+        function selectDay(index) {
+            currentDayIndex = index;
+            renderSidebar();
+            renderContent(index);
+            // Close sidebar on mobile after selection
+            if (window.innerWidth < 768) {
+                toggleSidebar();
+            }
+        }
+
+        // Mobile Menu Logic
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        let isSidebarOpen = false;
+
+        function toggleSidebar() {
+            isSidebarOpen = !isSidebarOpen;
+            if (isSidebarOpen) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Event Listeners
+        document.getElementById('menuBtn').addEventListener('click', toggleSidebar);
+        document.getElementById('overlay').addEventListener('click', toggleSidebar);
+        
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentDayIndex > 0) selectDay(currentDayIndex - 1);
+        });
+        
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentDayIndex < devotionals.length - 1) selectDay(currentDayIndex + 1);
+        });
+
+        // Initialize
+        renderSidebar();
+        renderContent(0);
+
+    </script>
+</body>
+</html>
